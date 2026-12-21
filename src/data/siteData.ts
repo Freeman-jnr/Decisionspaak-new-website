@@ -161,7 +161,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'mary',
     name: 'Mary A.',
-    role: ' innovation manager',
+    role: 'Communication innovation manager',
     image: '/assets/team/mary.png',
   },
   {

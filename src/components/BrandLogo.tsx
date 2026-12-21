@@ -14,7 +14,7 @@ export function BrandLogo({ className = '' }: BrandLogoProps) {
       <img
         src="/assets/logo.png"
         alt="DecisionSpaak Group"
-        className="h-[34px] sm:h-[38px] w-[160px] sm:w-[193px] object-contain"
+        className="h-[38px] sm:h-[42px] w-[180px] sm:w-[200px] object-contain"
       />
     </Link>
   )

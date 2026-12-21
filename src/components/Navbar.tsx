@@ -8,10 +8,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'What we do', to: '/what-we-do' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact us', to: '/contact' },
+  { label: 'HOME', to: '/' },
+  { label: 'WHAT WE DO', to: '/what-we-do' },
+  { label: 'ABOUT', to: '/about' },
+  { label: 'CONTACT US', to: '/contact' },
 ]
 
 export function Navbar({ onOpenGetInTouch }: NavbarProps) {
@@ -53,7 +53,7 @@ export function Navbar({ onOpenGetInTouch }: NavbarProps) {
               onClick={() => onOpenGetInTouch()}
               className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 sm:px-5 py-2 text-[14px] sm:text-[15px] font-bold text-[#0D0A02] tracking-[-0.02em] cursor-pointer whitespace-nowrap"
             >
-              Get in touch
+              GET IN TOUCH
             </button>
 
             <button

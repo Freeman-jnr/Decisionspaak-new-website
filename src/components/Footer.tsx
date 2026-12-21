@@ -17,7 +17,7 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
             <ul className="mt-5 space-y-4 text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-black">
               <li>
                 <Link
-                  to="/myspaak"
+                  to="https://myspaak.com"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   My Spaak
@@ -25,7 +25,7 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
               </li>
               <li>
                 <Link
-                  to="/what-we-do#intelligence"
+                  to="https://spaakintelligence.com"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   Spaak Intelligence
@@ -33,7 +33,7 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
               </li>
               <li>
                 <Link
-                  to="/what-we-do#trainings"
+                  to="https://decisionspaak.com/ai"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   Spaak Training
@@ -49,7 +49,7 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
               </li>
               <li>
                 <Link
-                  to="/what-we-do#labs"
+                  to="https://osip.decisionspaak.com/"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   One Shot Innovation Program

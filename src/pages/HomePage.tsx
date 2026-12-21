@@ -185,7 +185,7 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
               </p>
               <div className="mt-8">
                 <Link
-                  to="/myspaak"
+                  to="https://myspaak.com"
                   className="btn-eccentric inline-flex items-center justify-center rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-5 py-2.5 text-[17px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.03em] text-[#0D0A02]"
                 >
                   Explore MySpaak

@@ -50,7 +50,7 @@ function AppShell() {
             element={<AboutPage onOpenGetInTouch={handleOpenGetInTouch} />}
           />
           <Route
-            path="/myspaak"
+            path="https://myspaak.com"
             element={<MySpaakPage onOpenGetInTouch={handleOpenGetInTouch} />}
           />
           <Route
