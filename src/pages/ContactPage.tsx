@@ -1,4 +1,5 @@
 import { Reveal, TiltCard, TypewriterText } from '../components/Motion'
+import { CONTACT_DETAILS } from '../data/siteData'
 
 interface ContactPageProps {
   onOpenGetInTouch: (defaultCategory?: string) => void
@@ -88,11 +89,13 @@ export function ContactPage({ onOpenGetInTouch }: ContactPageProps) {
             </TiltCard>
           </Reveal>
 
-          {/* Phone Card (Light) */}
+          {/* WhatsApp Card (Light) */}
           <Reveal direction="left" delay={140}>
             <TiltCard maxTilt={5}>
               <a
-                href="tel:+2340800000000"
+                href={CONTACT_DETAILS.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
                 className="group rounded-[16px] bg-[#FEFCF6] border border-[#E8E8E4] px-6 py-8 flex flex-col justify-between shadow-2xs"
               >
                 <div>
@@ -111,10 +114,10 @@ export function ContactPage({ onOpenGetInTouch }: ContactPageProps) {
 
                   <div className="mt-6">
                     <p className="text-[18px] leading-[27px] tracking-[-0.02em] text-[#A6A69F]">
-                      Phone
+                      WhatsApp
                     </p>
                     <p className="mt-2 text-[22px] sm:text-[26px] leading-[31.2px] tracking-[-0.04em] text-[#0D0A02]">
-                      +234 080 000 0000
+                      {CONTACT_DETAILS.whatsappDisplay}
                     </p>
                   </div>
                 </div>

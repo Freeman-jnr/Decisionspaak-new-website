@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CONTACT_DETAILS } from '../data/siteData'
 
 interface FooterProps {
   onOpenGetInTouch: (defaultCategory?: string) => void
@@ -16,44 +17,52 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
             </h3>
             <ul className="mt-5 space-y-4 text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-black">
               <li>
-                <Link
-                  to="https://myspaak.com"
+                <a
+                  href="https://myspaak.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   My Spaak
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
-                  to="https://spaakintelligence.com"
+                <a
+                  href="https://spaakintelligence.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   Spaak Intelligence
-                </Link>
+                </a>
               </li>
               <li>
                 <Link
-                  to="https://decisionspaak.com/ai"
+                  to="/ai"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   Spaak Training
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/what-we-do#labs"
+                <a
+                  href={CONTACT_DETAILS.ventureStudioUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   Spaak Labs Venture Studio
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
-                  to="https://osip.decisionspaak.com/"
+                <a
+                  href="https://osip.decisionspaak.com/"
+                  target="_blank"
+                  rel="noreferrer"
                   className="hover:text-[#B5922A] transition-colors"
                 >
                   One Shot Innovation Program
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -65,18 +74,18 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
             <ul className="mt-5 space-y-4 text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-black">
               <li>
                 <Link
-                  to="/about"
+                  to="/impact"
                   className="hover:text-[#B5922A] transition-colors"
                 >
-                  Our impact
+                  Our Impact
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/what-we-do"
+                  to="/our-spaak"
                   className="hover:text-[#B5922A] transition-colors"
                 >
-                  Our Services
+                  Our Spaak
                 </Link>
               </li>
               <li>
@@ -98,13 +107,13 @@ export function Footer({ onOpenGetInTouch }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onOpenGetInTouch()}
-                className="mt-4 rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] transition-colors px-6 py-2.5 text-[16px] font-bold text-[#0D0A02] cursor-pointer"
+                className="btn-eccentric mt-4 rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[16px] font-bold text-[#0D0A02] cursor-pointer"
               >
                 Get in touch
               </button>
             </div>
             <p className="mt-6 text-sm text-[#A6A69F]">
-              info@decisionspaak.com · +234 080 000 0000
+              {CONTACT_DETAILS.email} · WhatsApp: {CONTACT_DETAILS.whatsappDisplay}
             </p>
           </div>
         </div>

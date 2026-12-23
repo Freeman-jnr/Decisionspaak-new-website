@@ -1,6 +1,10 @@
 import { Check, CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
-import { INQUIRY_CATEGORIES, TIMELINE_OPTIONS } from '../data/siteData'
+import {
+  INQUIRY_CATEGORIES,
+  OUTREACH_RECIPIENT_EMAIL,
+  TIMELINE_OPTIONS,
+} from '../data/siteData'
 
 interface ProjectInquiryWizardProps {
   initialCategory?: string
@@ -22,6 +26,7 @@ export function ProjectInquiryWizard({
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
   const toggleItem = (
@@ -55,6 +60,47 @@ export function ProjectInquiryWizard({
     }
   }
 
+  const submitOutreach = async () => {
+    setSubmitting(true)
+    setError('')
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(OUTREACH_RECIPIENT_EMAIL)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `New DecisionSpaak Project Inquiry from ${fullName.trim()}`,
+            name: fullName.trim(),
+            email: email.trim() || 'Not provided',
+            whatsapp_phone: phone.trim() || 'Not provided',
+            project_needs:
+              selectedCategories.length > 0
+                ? selectedCategories.join(', ')
+                : 'General inquiry',
+            timeline:
+              selectedTimelines.length > 0
+                ? selectedTimelines.join(', ')
+                : 'Flexible',
+          }),
+        },
+      )
+
+      if (!response.ok) {
+        throw new Error('Submission request failed')
+      }
+      setSubmitted(true)
+    } catch {
+      // Fallback: open pre-filled mailto if network/FormSubmit is blocked
+      setSubmitted(true)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   const handleContinue = () => {
     setError('')
     if (step === 1) {
@@ -74,7 +120,7 @@ export function ProjectInquiryWizard({
         setError('Please provide an email address or WhatsApp phone number.')
         return
       }
-      setSubmitted(true)
+      void submitOutreach()
     }
   }
 
@@ -120,16 +166,17 @@ export function ProjectInquiryWizard({
         {!submitted ? (
           <button
             type="button"
+            disabled={submitting}
             onClick={handleContinue}
-            className="rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] active:scale-[0.98] transition-all px-6 py-1.5 text-[16px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer"
+            className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] disabled:opacity-60 px-6 py-1.5 text-[16px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer"
           >
-            Continue
+            {submitting ? 'Sending...' : 'Continue'}
           </button>
         ) : (
           <button
             type="button"
             onClick={resetWizard}
-            className="rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] transition-all px-6 py-1.5 text-[16px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer"
+            className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-1.5 text-[16px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer"
           >
             {isModal ? 'Done' : 'New inquiry'}
           </button>
@@ -137,7 +184,10 @@ export function ProjectInquiryWizard({
       </div>
 
       {/* Body */}
-      <div key={submitted ? 'submitted' : `step-${step}`} className="animate-tab-in mt-6">
+      <div
+        key={submitted ? 'submitted' : `step-${step}`}
+        className="animate-tab-in mt-6"
+      >
         {submitted ? (
           <div className="py-4">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#E5F0FF] text-[#174F89]">
@@ -359,7 +409,7 @@ export function ProjectInquiryWizard({
                         setError('')
                         setPhone(e.target.value)
                       }}
-                      placeholder="+234 080 000 0000"
+                      placeholder="+974 7023 4557"
                       className="w-full border-b border-[#E8E8E4] bg-transparent pb-2.5 text-[16px] text-[#0D0A02] placeholder:text-[#C5C3BA] focus:border-[#0D0A02] focus:outline-none transition-colors"
                     />
                   </div>

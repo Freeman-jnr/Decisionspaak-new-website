@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { ChevronRight } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Reveal, StaggerWords, TypewriterText } from '../components/Motion'
 import { ABOUT_COPY, TEAM_MEMBERS } from '../data/siteData'
 
@@ -23,6 +24,8 @@ function GeometricClusterGraphic({ label }: { label: string }) {
 
 export function AboutPage({ onOpenGetInTouch }: AboutPageProps) {
   const carouselRef = useRef<HTMLDivElement | null>(null)
+  const [spaaklersOpen, setSpaaklersOpen] = useState(false)
+  const [solgentOpen, setSolgentOpen] = useState(false)
 
   const scrollTeam = (direction: 'left' | 'right') => {
     const container = carouselRef.current
@@ -149,77 +152,175 @@ export function AboutPage({ onOpenGetInTouch }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Meet the Team Carousel (471:1189) */}
+      {/* Meet the Innovators’ Innovators Supercharging Human Decisions */}
       <section className="px-6 sm:px-10 lg:px-20 pt-10 pb-24">
         <div className="mx-auto max-w-[1280px]">
           <Reveal direction="up">
-            <h2 className="text-center text-[30px] sm:text-[34px] font-medium leading-[40.8px] tracking-[-0.04em] text-[#0D0A02]">
-              Meet the Team
+            <h2 className="mx-auto max-w-[780px] text-center text-[28px] sm:text-[34px] font-medium leading-[1.2] tracking-[-0.04em] text-[#0D0A02]">
+              Meet the Innovators’ Innovators Supercharging Human Decisions
             </h2>
           </Reveal>
 
-          <div
-            ref={carouselRef}
-            className="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-2 snap-x snap-mandatory"
-          >
-            {TEAM_MEMBERS.map((member) => (
-              <article
-                key={member.id}
-                className="group relative h-[400px] w-[280px] sm:w-[302px] shrink-0 snap-start overflow-hidden rounded-tl-[16px] rounded-br-[16px] transition-transform duration-300 hover:-translate-y-1.5"
+          <div className="mt-10 space-y-5">
+            {/* Collapsible 1: SPAAKLERS (Core Team) */}
+            <div className="rounded-[20px] bg-[#FEFDFB] border border-[#E8E8E4] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setSpaaklersOpen((prev) => !prev)}
+                aria-expanded={spaaklersOpen}
+                className="flex w-full items-center justify-between px-6 sm:px-8 py-5 text-left hover:bg-[#FAF8F1] transition-colors cursor-pointer"
               >
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                  loading="lazy"
-                />
-                {/* Hover caption overlay matching Figma Component 5..16 Hover variant */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D0A02]/90 via-[#0D0A02]/55 to-transparent p-5 pt-14 text-[#FEFCF6] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                  <h3 className="text-[24px] font-medium leading-tight tracking-[-0.03em]">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-[15px] text-[#FEFCF6]/85">
-                    {member.role}
-                  </p>
+                <div className="flex items-center gap-3">
+                  <ChevronRight
+                    size={22}
+                    className={`text-[#0D0A02] transition-transform duration-300 ${
+                      spaaklersOpen ? 'rotate-90 text-[#B5922A]' : ''
+                    }`}
+                  />
+                  <span className="text-[20px] sm:text-[24px] font-bold tracking-[-0.03em] text-[#0D0A02]">
+                    SPAAKLERS
+                  </span>
                 </div>
-              </article>
-            ))}
-          </div>
+                <span className="rounded-full bg-[#F3F3F0] px-3.5 py-1 text-xs font-medium text-[#706F6A]">
+                  {spaaklersOpen ? 'Hide core team' : 'Click to view team'}
+                </span>
+              </button>
 
-          <div className="mt-6 flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => onOpenGetInTouch('Others')}
-              className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[15px] font-bold text-[#0D0A02] cursor-pointer"
-            >
-              Work with our team
-            </button>
+              {spaaklersOpen && (
+                <div className="animate-tab-in px-6 sm:px-8 pb-8 pt-2 border-t border-[#E8E8E4]">
+                  <div
+                    ref={carouselRef}
+                    className="no-scrollbar mt-4 flex gap-6 overflow-x-auto pb-2 snap-x snap-mandatory"
+                  >
+                    {TEAM_MEMBERS.map((member) => (
+                      <article
+                        key={member.id}
+                        className="group relative h-[400px] w-[280px] sm:w-[302px] shrink-0 snap-start overflow-hidden rounded-tl-[16px] rounded-br-[16px] bg-[#17140D] transition-transform duration-300 hover:-translate-y-1.5"
+                      >
+                        {member.image ? (
+                          <img
+                            src={member.image}
+                            alt={member.name}
+                            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#2B2516] to-[#0D0A02] p-6 text-center">
+                            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#E8C96D]/20 border border-[#E8C96D]/50 text-3xl font-bold text-[#E8C96D]">
+                              {member.name
+                                .split(' ')
+                                .map((n) => n[0])
+                                .join('')
+                                .slice(0, 2)}
+                            </div>
+                            <p className="mt-4 text-xs uppercase tracking-[0.2em] text-[#E8C96D]/80">
+                              Spaakler
+                            </p>
+                          </div>
+                        )}
 
-            <div className="flex items-center gap-6 sm:gap-8">
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D0A02]/90 via-[#0D0A02]/60 to-transparent p-5 pt-14 text-[#FEFCF6]">
+                          <h3 className="text-[22px] font-medium leading-tight tracking-[-0.03em]">
+                            {member.name}
+                          </h3>
+                          <p className="mt-1 text-[14.5px] text-[#E8C96D]">
+                            {member.role}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => onOpenGetInTouch('Others')}
+                      className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[15px] font-bold text-[#0D0A02] cursor-pointer"
+                    >
+                      Work with our team
+                    </button>
+
+                    <div className="flex items-center gap-4 sm:gap-6">
+                      <button
+                        type="button"
+                        onClick={() => scrollTeam('left')}
+                        aria-label="Scroll team left"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F3F0] border border-[#A6A69F]/50 hover:bg-[#E8E8E4] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                      >
+                        <img
+                          src="/assets/icons/angle-left.svg"
+                          alt=""
+                          className="h-5 w-5"
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollTeam('right')}
+                        aria-label="Scroll team right"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E8C96D] hover:bg-[#DFBA51] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                      >
+                        <img
+                          src="/assets/icons/angle-right.svg"
+                          alt=""
+                          className="h-5 w-5"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Collapsible 2: SOLGENT Advisory Network (under Core Team) */}
+            <div className="rounded-[20px] bg-[#FEFDFB] border border-[#E8E8E4] overflow-hidden">
               <button
                 type="button"
-                onClick={() => scrollTeam('left')}
-                aria-label="Scroll team left"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3F3F0] border border-[#A6A69F]/50 hover:bg-[#E8E8E4] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                onClick={() => setSolgentOpen((prev) => !prev)}
+                aria-expanded={solgentOpen}
+                className="flex w-full items-center justify-between px-6 sm:px-8 py-5 text-left hover:bg-[#FAF8F1] transition-colors cursor-pointer"
               >
-                <img
-                  src="/assets/icons/angle-left.svg"
-                  alt=""
-                  className="h-6 w-6"
-                />
+                <div className="flex items-center gap-3">
+                  <ChevronRight
+                    size={22}
+                    className={`text-[#0D0A02] transition-transform duration-300 ${
+                      solgentOpen ? 'rotate-90 text-[#B5922A]' : ''
+                    }`}
+                  />
+                  <span className="text-[20px] sm:text-[24px] font-bold tracking-[-0.03em] text-[#0D0A02]">
+                    SOLGENT Advisory Network
+                  </span>
+                </div>
+                <span className="rounded-full bg-[#F3F3F0] px-3.5 py-1 text-xs font-medium text-[#706F6A]">
+                  {solgentOpen ? 'Hide' : 'TBA'}
+                </span>
               </button>
-              <button
-                type="button"
-                onClick={() => scrollTeam('right')}
-                aria-label="Scroll team right"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E8C96D] hover:bg-[#DFBA51] hover:scale-110 active:scale-95 transition-all cursor-pointer"
-              >
-                <img
-                  src="/assets/icons/angle-right.svg"
-                  alt=""
-                  className="h-6 w-6"
-                />
-              </button>
+
+              {solgentOpen && (
+                <div className="animate-tab-in px-6 sm:px-8 pb-8 pt-6 border-t border-[#E8E8E4] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                  <div className="md:col-span-5">
+                    <span className="inline-block rounded-full bg-[#E8C96D] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0D0A02]">
+                      TBA
+                    </span>
+                    <h3 className="mt-4 text-[24px] font-medium tracking-[-0.03em] text-[#0D0A02]">
+                      SOLGENT Advisory Network
+                    </h3>
+                    <p className="mt-2 text-[16px] leading-relaxed text-[#706F6A]">
+                      Our global network of strategic advisors, domain leaders,
+                      and ecosystem enablers supporting DecisionSpaak ventures
+                      and research initiatives will be unveiled soon.
+                    </p>
+                  </div>
+                  <div className="md:col-span-7">
+                    <div className="overflow-hidden rounded-[20px] border border-[#E8E8E4]">
+                      <img
+                        src="/assets/solgent-advisory.png"
+                        alt="SOLGENT Advisory Network"
+                        className="w-full h-[260px] sm:h-[320px] object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

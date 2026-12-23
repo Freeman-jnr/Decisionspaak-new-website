@@ -1,12 +1,8 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Reveal, TiltCard, TypewriterText } from '../components/Motion'
 
-interface WhatWeDoPageProps {
-  onOpenGetInTouch: (defaultCategory?: string) => void
-}
-
-export function WhatWeDoPage({ onOpenGetInTouch }: WhatWeDoPageProps) {
+export function WhatWeDoPage() {
   const { hash } = useLocation()
 
   useEffect(() => {
@@ -31,7 +27,7 @@ export function WhatWeDoPage({ onOpenGetInTouch }: WhatWeDoPageProps) {
           </h1>
           <p className="mt-4 text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-[#0D0A02]">
             Three arms sit at the core of DecisionSpaak: Spaak Labs, Spaak
-            Intelligence and Spaak Trainings. Each one helps people and
+            Intelligence and Spaak Trainings. Each one helps humans and
             organizations in a different way.
           </p>
         </Reveal>
@@ -76,13 +72,14 @@ export function WhatWeDoPage({ onOpenGetInTouch }: WhatWeDoPageProps) {
                           Supercharging innovators and founding teams.
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => onOpenGetInTouch('Building')}
+                      <a
+                        href="https://decisionspaak.com/slvs"
+                        target="_blank"
+                        rel="noreferrer"
                         className="btn-eccentric shrink-0 rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 py-2 text-sm font-bold text-[#0D0A02] cursor-pointer"
                       >
-                        See venture studio
-                      </button>
+                        See Venture Studio
+                      </a>
                     </div>
                   </div>
                 </TiltCard>
@@ -105,13 +102,14 @@ export function WhatWeDoPage({ onOpenGetInTouch }: WhatWeDoPageProps) {
                           to life.
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => onOpenGetInTouch('Building')}
+                      <a
+                        href="https://osip.decisionspaak.com/"
+                        target="_blank"
+                        rel="noreferrer"
                         className="btn-eccentric shrink-0 rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 py-2 text-sm font-bold text-[#0D0A02] cursor-pointer"
                       >
-                        Explore the program
-                      </button>
+                        Explore The Program
+                      </a>
                     </div>
                   </div>
                 </TiltCard>
@@ -138,13 +136,14 @@ export function WhatWeDoPage({ onOpenGetInTouch }: WhatWeDoPageProps) {
                   complex information into insights you or your business needs.
                   The goal is to make information useful for better decisions.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => onOpenGetInTouch('Insights & Report')}
-                  className="btn-eccentric mt-8 rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[16px] font-bold text-[#0D0A02] cursor-pointer"
+                <a
+                  href="https://spaakintelligence.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-eccentric mt-8 inline-block rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[16px] font-bold text-[#0D0A02] cursor-pointer"
                 >
                   Explore Spaak Intelligence
-                </button>
+                </a>
               </div>
 
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
@@ -185,13 +184,12 @@ export function WhatWeDoPage({ onOpenGetInTouch }: WhatWeDoPageProps) {
                   organizations. We offer live training programs and a library
                   of existing materials your team can use to learn faster.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => onOpenGetInTouch('Training & Workshops')}
-                  className="btn-eccentric mt-8 rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[16px] font-bold text-[#0D0A02] cursor-pointer"
+                <Link
+                  to="/ai"
+                  className="btn-eccentric mt-8 inline-block rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[16px] font-bold text-[#0D0A02] cursor-pointer"
                 >
-                  Visit our training website
-                </button>
+                  Visit Our Training Website
+                </Link>
               </div>
 
               <div className="lg:col-span-5">

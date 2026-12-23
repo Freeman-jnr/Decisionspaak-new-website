@@ -8,6 +8,7 @@ import {
 } from '../components/Motion'
 import { ProjectInquiryWizard } from '../components/ProjectInquiryWizard'
 import {
+  CONTACT_DETAILS,
   HERO_SLIDES,
   PARTNER_ROW_1,
   PARTNER_ROW_2,
@@ -136,8 +137,9 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
                   : 'text-[#0D0A02]'
               }`}
             >
-              We build AI tools, publish research reports, and train teams and
-              individuals, so people can make smarter decisions.
+              We build interconnected ecosystems, business ventures and AI
+              products, provide intelligence reports to decision-makers, and
+              train teams and individuals, so humans can make smarter decisions.
             </p>
           </div>
 
@@ -166,7 +168,7 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
       <section className="px-6 sm:px-10 lg:px-20 py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px]">
           <StaggerWords
-            text="At DecisionSpaak, we help people and companies make good choices. We help new ideas and young businesses grow. We share what we know through research and training. And we build tools that make hard problems easier to solve."
+            text="At DecisionSpaak, we move humanity forward. We supercharge everyday decisions for 1 in 100 humans. We make new ideas and existing businesses grow. We share what is possible through research and training, and we build tools that make hard problems easier to solve."
             className="max-w-[952px] text-[26px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.4] lg:leading-[60px] tracking-[-0.04em] text-[#0D0A02]"
             staggerMs={26}
           />
@@ -177,19 +179,20 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
                 Everything We&apos;ve Built, In One Spaak.
               </h2>
               <p className="mt-4 text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-[#0D0A02]">
-                MySpark is where all our work lives. MySpaak brings together
-                products for the different decisions in everyday life. From
-                products we created ourselves to products we built with our
-                partners and clients, it&apos;s one place to discover tools
-                designed for whatever you&apos;re deciding today.
+                MySpaak is where all our work lives. MySpaak brings together
+                solutions for the decisions in everyday human life. From
+                software solutions to hardware products and services, it&apos;s
+                one place for the Spaak to Supercharge your Decisions.
               </p>
               <div className="mt-8">
-                <Link
-                  to="https://myspaak.com"
+                <a
+                  href="https://myspaak.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="btn-eccentric inline-flex items-center justify-center rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-5 py-2.5 text-[17px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.03em] text-[#0D0A02]"
                 >
                   Explore MySpaak
-                </Link>
+                </a>
               </div>
             </Reveal>
           </div>
@@ -224,7 +227,7 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
             </h2>
             <p className="mt-2 text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-[#0D0A02]">
               Three arms sit at the core of DecisionSpaak: Spaak Labs, Spaak
-              Intelligence and Spaak Trainings. Each one helps people and
+              Intelligence and Spaak Trainings. Each one helps humans and
               organizations in a different way.
             </p>
           </Reveal>
@@ -297,13 +300,14 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
                           <p className="max-w-[289px] text-[17px] sm:text-[18px] leading-[27px] tracking-[-0.02em] text-[#FEFCF6]">
                             Supercharging innovators and founding teams.
                           </p>
-                          <button
-                            type="button"
-                            onClick={() => onOpenGetInTouch('Building')}
+                          <a
+                            href={CONTACT_DETAILS.ventureStudioUrl}
+                            target="_blank"
+                            rel="noreferrer"
                             className="btn-eccentric shrink-0 self-start sm:self-end rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 py-2 text-[16px] sm:text-[17px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer whitespace-nowrap"
                           >
-                            See venture studio
-                          </button>
+                            See Venture Studio
+                          </a>
                         </div>
                       </div>
                     </TiltCard>
@@ -327,13 +331,14 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
                             We help early founders and innovators bring their
                             ideas to life.
                           </p>
-                          <button
-                            type="button"
-                            onClick={() => onOpenGetInTouch('Building')}
+                          <a
+                            href="https://osip.decisionspaak.com/"
+                            target="_blank"
+                            rel="noreferrer"
                             className="btn-eccentric shrink-0 self-start sm:self-end rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 py-2 text-[16px] sm:text-[17px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer whitespace-nowrap"
                           >
-                            Explore the program
-                          </button>
+                            Explore The Program
+                          </a>
                         </div>
                       </div>
                     </TiltCard>
@@ -356,12 +361,14 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
                     decisions
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <Link
-                      to="/what-we-do#intelligence"
+                    <a
+                      href="https://spaakintelligence.com"
+                      target="_blank"
+                      rel="noreferrer"
                       className="btn-eccentric inline-flex items-center justify-center rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[17px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02]"
                     >
                       Explore Spaak Intelligence
-                    </Link>
+                    </a>
                     <button
                       type="button"
                       onClick={() => onOpenGetInTouch('Insights & Report')}
@@ -405,13 +412,12 @@ export function HomePage({ onOpenGetInTouch }: HomePageProps) {
                     of existing materials your team can use to learn faster.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onOpenGetInTouch('Training & Workshops')}
-                      className="btn-eccentric inline-flex items-center justify-center rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[17px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02] cursor-pointer"
+                    <Link
+                      to="/ai"
+                      className="btn-eccentric inline-flex items-center justify-center rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-2.5 text-[17px] sm:text-[18px] font-bold leading-[27px] tracking-[-0.04em] text-[#0D0A02]"
                     >
-                      Visit our training website
-                    </button>
+                      Visit Our Training Website
+                    </Link>
                   </div>
                 </div>
 

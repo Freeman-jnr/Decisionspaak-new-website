@@ -23,7 +23,7 @@ export interface TeamMember {
   id: string
   name: string
   role: string
-  image: string
+  image?: string
 }
 
 export interface InquiryCategory {
@@ -40,6 +40,20 @@ export interface MySpaakProduct {
   description: string
   audience: string
 }
+
+export const CONTACT_DETAILS = {
+  email: 'info@decisionspaak.com',
+  whatsappDisplay: '+974 7023 4557',
+  whatsappHref: 'https://wa.me/97470234557',
+  impactUrl: 'https://decisionspaak.com/impact',
+  ventureStudioUrl: 'https://decisionspaak.com/slvs',
+}
+
+/**
+ * Set to your work email while testing FormSubmit outreach,
+ * then keep as 'info@decisionspaak.com' for production.
+ */
+export const OUTREACH_RECIPIENT_EMAIL = 'info@decisionspaak.com'
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
@@ -108,7 +122,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't-3',
     quote:
-      '“Spaak Trainings gave our people practical AI fluency they could apply immediately. Within weeks, teams across operations and HR were automating repetitive reporting and making faster, evidence-backed decisions.”',
+      '“Spaak Trainings gave our humans practical AI fluency they could apply immediately. Within weeks, teams across operations and HR were automating repetitive reporting and making faster, evidence-backed decisions.”',
     author: 'Lin Jun Ha',
     role: 'Human Resource Manager',
   },
@@ -124,75 +138,79 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'philip',
-    name: 'Philip A.',
-    role: 'Chairman, Group CEO',
+    name: 'Philip Ade-Akanbi',
+    role: 'Group Chief Ecosystem Officer',
     image: '/assets/team/philip.png',
   },
   {
+    id: 'temilade',
+    name: 'Temilade',
+    role: 'Group Chief Systems & Innovation Officer',
+  },
+  {
     id: 'emmanuel',
-    name: 'Emmanuel O.',
+    name: 'Emmanuel Ogbidi',
     role: 'Country Manager (Nigeria)',
     image: '/assets/team/emmanuel.png',
   },
   {
     id: 'kehinde',
-    name: 'Kehinde A.',
+    name: 'Kehinde Akinosi',
     role: 'Lead, Spaak Intelligence',
     image: '/assets/team/kehinde.png',
   },
   {
-    id: 'michael',
-    name: 'Michael K.',
-    role: 'Product innovation manager',
-    image: '/assets/team/michael.png',
-  },
-  {
     id: 'samuel',
-    name: 'Samuel A.',
-    role: 'Machine learning Engineer',
+    name: 'Samuel Ajala',
+    role: 'Machine Innovation',
     image: '/assets/team/samuel.png',
   },
   {
+    id: 'omodolapo',
+    name: 'Omodolapo Odunshile',
+    role: 'Software Innovation',
+    image: '/assets/team/dolapo-odunshile.png',
+  },
+  {
+    id: 'demilade',
+    name: 'Demilade Ishola',
+    role: 'Software Innovation',
+    image: '/assets/team/demilade.png',
+  },
+  {
+    id: 'divine',
+    name: 'Divine',
+    role: 'Software Innovation',
+  },
+  {
     id: 'daniel',
-    name: 'Daniel O.',
-    role: 'Analytics innovation manager',
+    name: 'Daniel Oghie',
+    role: 'Analytics Innovation',
     image: '/assets/team/daniel.png',
   },
   {
+    id: 'praise',
+    name: 'Praise Idowu',
+    role: 'Design Innovation',
+    image: '/assets/team/praise.png',
+  },
+  {
+    id: 'dolapo',
+    name: 'Dolapo Ajibade',
+    role: 'Design Innovation',
+    image: '/assets/team/dolapo-ajibade.png',
+  },
+  {
     id: 'mary',
-    name: 'Mary A.',
-    role: 'Communication innovation manager',
+    name: 'Mary Ade-Akanbi',
+    role: 'Comms. Innovation',
     image: '/assets/team/mary.png',
   },
   {
     id: 'itoro',
-    name: 'Itoro B.',
-    role: 'Sales & marketing innovation',
+    name: 'Itoro Benjamin',
+    role: 'Growth Innovation',
     image: '/assets/team/itoro.png',
-  },
-  {
-    id: 'praise',
-    name: 'Praise I.',
-    role: 'Design innovation manager',
-    image: '/assets/team/praise.png',
-  },
-  {
-    id: 'dolapo-ajibade',
-    name: 'Dolapo A.',
-    role: 'Design innovation manager',
-    image: '/assets/team/dolapo-ajibade.png',
-  },
-  {
-    id: 'demilade',
-    name: 'Demilade I.',
-    role: 'Software innovation manager',
-    image: '/assets/team/demilade.png',
-  },
-  {
-    id: 'dolapo-odunshile',
-    name: 'Dolapo O.',
-    role: 'Software innovation manager',
-    image: '/assets/team/dolapo-odunshile.png',
   },
 ]
 
@@ -207,7 +225,7 @@ export const INQUIRY_CATEGORIES: InquiryCategory[] = [
     id: 'building',
     title: 'Building',
     subItems:
-      'Product Development / Building a Product | Website / App Development | MVP & Prototyping | Product Design (UI/UX) | Automation & Digital Tools',
+      'Venture, Business & Product Development | System, Program & Initiative Design | Software & Hardware Development | MVP & Prototyping | Automation & Digital Tools',
   },
   {
     id: 'trainings',
@@ -233,11 +251,11 @@ export const TIMELINE_OPTIONS = [
 export const ABOUT_COPY = {
   heroTitle: 'We Are The Innovator’s Innovators',
   heroSubtitle:
-    'At Decision Spaak group, we help people and businesses make smarter, more confident decision using data, smart ideas, and technology. Our solutions empower humans to make data-driven, innovative and strategic decisions that drive success in daily living.',
+    'At Decision Spaak group, we help humans and businesses make smarter, more confident decision using data, smart ideas, and technology. Our solutions empower humans to make data-driven, innovative and strategic decisions that drive success in daily living.',
   mission:
     'To empower individuals, startups, and enterprises with applied AI engineering, actionable market intelligence, and practical training—turning complex uncertainty into clear, confident decisions every day.',
   vision:
-    'To be the trusted innovation partner building the products, systems, and capabilities that help people and organizations across emerging and global markets decide faster and build lasting impact.',
+    'To be the trusted innovation partner building the products, systems, and capabilities that help humans and organizations across emerging and global markets decide faster and build lasting impact.',
 }
 
 export const MYSKAAK_PRODUCTS: MySpaakProduct[] = [

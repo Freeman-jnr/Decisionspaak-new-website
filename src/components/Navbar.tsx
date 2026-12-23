@@ -8,10 +8,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'HOME', to: '/' },
-  { label: 'WHAT WE DO', to: '/what-we-do' },
-  { label: 'ABOUT', to: '/about' },
-  { label: 'CONTACT US', to: '/contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Our Spaak', to: '/our-spaak' },
+  { label: 'About', to: '/about' },
+  { label: 'AI', to: '/ai' },
+  { label: 'Contact us', to: '/contact' },
+  { label: 'Impact', to: '/impact' },
 ]
 
 export function Navbar({ onOpenGetInTouch }: NavbarProps) {
@@ -19,22 +21,22 @@ export function Navbar({ onOpenGetInTouch }: NavbarProps) {
 
   return (
     <header className="fixed top-6 inset-x-0 z-40 px-4 sm:px-6 pointer-events-none">
-      <div className="animate-nav-drop mx-auto max-w-[960px] pointer-events-auto">
+      <div className="animate-nav-drop mx-auto max-w-[1020px] pointer-events-auto">
         <nav
           aria-label="Primary"
-          className="flex items-center justify-between gap-4 lg:gap-10 rounded-[64px] bg-[#FEFDFB]/95 backdrop-blur-md border border-[#E8E8E4] px-5 sm:px-6 py-3 shadow-[0_4px_24px_rgba(13,10,2,0.04)]"
+          className="flex items-center justify-between gap-4 lg:gap-8 rounded-[64px] bg-[#FEFDFB]/95 backdrop-blur-md border border-[#E8E8E4] px-5 sm:px-6 py-3 shadow-[0_4px_24px_rgba(13,10,2,0.04)]"
         >
           <BrandLogo />
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-7">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `px-2 py-1 text-[16px] lg:text-[17px] leading-[27px] transition-colors whitespace-nowrap ${
+                  `px-1.5 py-1 text-[16px] lg:text-[17px] leading-[27px] transition-colors whitespace-nowrap ${
                     isActive
                       ? 'font-bold text-[#E8C96D] tracking-[-0.03em]'
                       : 'font-normal text-[#0D0A02] tracking-[-0.02em] hover:text-[#B5922A]'
@@ -53,7 +55,7 @@ export function Navbar({ onOpenGetInTouch }: NavbarProps) {
               onClick={() => onOpenGetInTouch()}
               className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 sm:px-5 py-2 text-[14px] sm:text-[15px] font-bold text-[#0D0A02] tracking-[-0.02em] cursor-pointer whitespace-nowrap"
             >
-              GET IN TOUCH
+              Get in touch
             </button>
 
             <button

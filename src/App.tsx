@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { GetInTouchModal } from './components/GetInTouchModal'
 import { ScrollProgressBar } from './components/Motion'
 import { Navbar } from './components/Navbar'
 import { AboutPage } from './pages/AboutPage'
+import { AiPage } from './pages/AiPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
+import { ImpactPage } from './pages/ImpactPage'
 import { MySpaakPage } from './pages/MySpaakPage'
 import { WhatWeDoPage } from './pages/WhatWeDoPage'
 
@@ -42,8 +44,12 @@ function AppShell() {
             element={<HomePage onOpenGetInTouch={handleOpenGetInTouch} />}
           />
           <Route
+            path="/our-spaak"
+            element={<WhatWeDoPage />}
+          />
+          <Route
             path="/what-we-do"
-            element={<WhatWeDoPage onOpenGetInTouch={handleOpenGetInTouch} />}
+            element={<Navigate to="/our-spaak" replace />}
           />
           <Route
             path="/about"
@@ -57,6 +63,8 @@ function AppShell() {
             path="/contact"
             element={<ContactPage onOpenGetInTouch={handleOpenGetInTouch} />}
           />
+          <Route path="/impact" element={<ImpactPage />} />
+          <Route path="/ai" element={<AiPage />} />
         </Routes>
       </main>
 
