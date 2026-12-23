@@ -1,19 +1,14 @@
 import {
   ArrowRight,
-  Bot,
-  Check,
   ChevronDown,
-  CircuitBoard,
-  Cpu,
   Fingerprint,
-  GraduationCap,
   Play,
-  User,
-  Users,
+  X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '../components/Motion'
 import { CorporateTrainingForm } from './ai/CorporateTrainingForm'
+import { PartnerLogos } from './ai/PartnerLogos'
 import { ShaderBackground } from './ai/ShaderBackground'
 
 function useCountUp(target: number, duration = 1200, start = true) {
@@ -36,59 +31,59 @@ function useCountUp(target: number, duration = 1200, start = true) {
 
 const PROGRAMS = [
   {
-    icon: Users,
     label: 'For Teams',
     title: 'Group Training',
-    tagline: 'Train your team, community, and ecosystem on AI.',
-    body: 'Virtual & on-site delivery designed to supercharge how your organization makes decisions with AI.',
-    points: [
-      'Custom curriculum tailored to your team',
-      'Hands-on, decision-first workshops',
-      'Virtual and physical delivery options',
-    ],
+    body: 'Virtual & on-site AI delivery designed to supercharge how your organization, community, and ecosystem make decisions.',
     image: '/assets/ai/Tutoring.jpg',
     href: '#apply',
   },
   {
-    icon: User,
     label: 'For Individuals',
     title: 'Individual Training',
-    tagline: 'Grow your expertise and create more value with AI skills.',
-    body: 'Self-paced, expert-led modules that turn curiosity into capabilities — and capabilities into career acceleration.',
-    points: [
-      'Self-paced, expert-led modules',
-      'Build real-world AI projects',
-      'Earn a recognized certification',
-    ],
+    body: 'Self-paced, expert-led modules that turn curiosity into real-world capabilities and accelerate your career in AI.',
     image: '/assets/ai/individual-training.jpg',
     href: '#apply',
+  },
+  {
+    label: 'Scholarship',
+    title: 'AI Scholarship Fund',
+    tag: 'Closed',
+    body: 'Our ₦50M scholarship initiative preparing African professionals and students with certified AI skills for future jobs.',
+    image: '/assets/ai/scholarship.jpg',
+    href: 'https://businessday.ng/technology/article/decisionspaak-unveils-n50m-ai-scholarship-drive-to-prepare-africans-for-future-jobs/',
+    isExternal: true,
+    id: 'scholarship',
+  },
+  {
+    label: 'Online Courses',
+    title: 'Executive & Online Courses',
+    body: 'Practical, industry-aligned AI courses spanning prompt engineering, sales, marketing, and product leadership.',
+    image: '/assets/ai/hero-bulb.jpg',
+    href: '#courses',
   },
 ]
 
 const COURSES = [
   {
-    icon: Cpu,
-    tag: 'Beginner',
     title: 'AI 101: Prompt Engineering',
     description:
       'Master the fundamentals of Artificial Intelligence and learn to craft powerful prompts that unlock the full potential of AI tools — no technical background required.',
     href: 'https://goverticul.io/courses/artificial-intelligence-101-prompt-engineering-beginners-0645',
+    youtubeId: '1t72054rFi4',
   },
   {
-    icon: Bot,
-    tag: 'Intermediate',
     title: 'AI for Sales & Marketing',
     description:
       'Supercharge your revenue pipeline with AI-driven strategies. Learn how to use AI tools to generate leads, personalise outreach, and close deals faster.',
     href: 'https://goverticul.io/courses/ai-sales-marketing-b000',
+    youtubeId: 'l7Kex_71htY',
   },
   {
-    icon: CircuitBoard,
-    tag: 'Professional',
     title: 'AI for Product & Project Managers',
     description:
       'Equip yourself with the AI skills to lead smarter product roadmaps, streamline project delivery, and make data-driven decisions that move the needle.',
     href: 'https://goverticul.io/courses/artificial-intelligence-product-project-managers-1d40',
+    youtubeId: 'z8mD1ExmMHM',
   },
 ]
 
@@ -192,137 +187,176 @@ function HeroSection() {
 }
 
 export function AiPage() {
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null)
+
   return (
     <div className="bg-[#FAFAF8] text-[#0D0A02]">
       <HeroSection />
+      <PartnerLogos />
 
-      {/* Training Programs */}
-      <section id="training" className="bg-[#FAFAF8] px-6 sm:px-10 lg:px-20 py-24 md:py-32">
-        <div className="mx-auto max-w-[1200px]">
-          <Reveal className="text-center max-w-2xl mx-auto mb-20">
-            <span className="inline-flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#B5922A]">
-              <span aria-hidden="true" className="h-px w-8 bg-[#E8C96D]" />
+      {/* Our Programs */}
+      <section id="training" className="bg-[#FAFAF8] px-6 sm:px-10 lg:px-20 py-20 md:py-28">
+        <div className="mx-auto max-w-[1280px]">
+          <Reveal className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
+            <h2 className="text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
               Our Programs
-              <span aria-hidden="true" className="h-px w-8 bg-[#E8C96D]" />
-            </span>
-            <h2 className="mt-4 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
-              Two paths. <span className="text-[#E8C96D]">One mission.</span>
             </h2>
-            <p className="mt-4 text-base text-[#5C5952]">
+            <p className="mt-4 text-base md:text-lg text-[#5C5952]">
               Whether you're building a team or building yourself, our programs meet you where you are.
             </p>
           </Reveal>
 
-          <div className="flex flex-col gap-16 md:gap-24">
-            {PROGRAMS.map(({ icon: Icon, label, title, tagline, body, points, image, href }, i) => {
-              const flip = i % 2 === 1
-              return (
-                <Reveal key={title} delay={i * 100}>
-                  <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-                    <div className={flip ? 'md:order-2' : 'md:order-1'}>
-                      <div className="group relative overflow-hidden rounded-3xl border border-[#E8E8E4] bg-[#FEFDFB] shadow-[0_12px_36px_rgba(13,10,2,0.06)]">
-                        <img
-                          src={image}
-                          alt={`${title} — students learning digital AI skills`}
-                          loading="lazy"
-                          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
+            {PROGRAMS.map(({ label, title, tag, body, image, href, isExternal, id }, i) => (
+              <Reveal key={title} delay={i * 80}>
+                <a
+                  id={id}
+                  href={href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FEFDFB] shadow-[0_4px_20px_rgba(13,10,2,0.04)] hover:border-[#E8C96D] hover:shadow-[0_14px_36px_rgba(13,10,2,0.08)] hover:-translate-y-1.5 transition-all duration-300 scroll-mt-28"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3F3F0]">
+                    <img
+                      src={image}
+                      alt={`${title} — Spaak Trainings`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {tag && (
+                      <span className="absolute top-3 right-3 z-10 inline-flex items-center rounded-full bg-[#0D0A02]/90 text-[#FEFCF6] backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                        {tag}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C5952]">
+                        {label}
+                      </span>
+                      {tag && (
+                        <span className="inline-flex items-center rounded-full bg-[#FAF8F1] text-[#B5922A] border border-[#E8E8E4] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                          {tag}
+                        </span>
+                      )}
                     </div>
 
-                    <div className={flip ? 'md:order-1' : 'md:order-2'}>
-                      <div className="mb-5 inline-flex items-center gap-3">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF8F1] border border-[#E8E8E4] text-[#B5922A]">
-                          <Icon className="h-5 w-5" strokeWidth={1.75} />
-                        </span>
-                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B5922A]">
-                          {label}
-                        </span>
-                      </div>
+                    <h3 className="text-xl font-bold tracking-[-0.02em] text-[#0D0A02] mt-3 mb-3 leading-snug group-hover:text-[#B5922A] transition-colors">
+                      {title}
+                    </h3>
 
-                      <h3 className="text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] mb-3 text-[#0D0A02]">
+                    <p className="text-sm text-[#5C5952] leading-relaxed mb-6">{body}</p>
+
+                    <div className="mt-auto pt-2">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B5922A] group-hover:gap-2.5 transition-all">
+                        Learn more
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Online Courses with In-Page Video Previews */}
+      <section id="courses" className="bg-[#FAF8F1] px-6 sm:px-10 lg:px-20 py-24 md:py-32">
+        <div className="mx-auto max-w-[1200px]">
+          <Reveal className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
+              Learn at Your <span className="text-[#E8C96D]">Own Pace</span>
+            </h2>
+            <p className="mt-4 text-[#5C5952]">
+              Self-paced AI courses built for professionals — preview lessons below and enrol today on the Verticul platform.
+            </p>
+          </Reveal>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            {COURSES.map(({ title, description, href, youtubeId }, i) => {
+              const isPlaying = activeVideoId === youtubeId
+
+              return (
+                <Reveal key={title} delay={i * 90}>
+                  <div className="group relative flex h-full flex-col rounded-2xl border border-[#E8E8E4] bg-[#FEFDFB] overflow-hidden hover:border-[#E8C96D] hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(13,10,2,0.06)] transition-all duration-300">
+                    <div className="relative aspect-video w-full overflow-hidden bg-[#0D0A02]">
+                      {isPlaying ? (
+                        <div className="relative w-full h-full">
+                          <iframe
+                            src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                            title={`${title} preview video`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="w-full h-full border-0 absolute inset-0"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setActiveVideoId(null)}
+                            aria-label="Close video preview"
+                            className="absolute top-2 right-2 z-20 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0D0A02]/80 text-[#FEFCF6] hover:bg-[#0D0A02] backdrop-blur-md transition-all shadow-md cursor-pointer"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div
+                          className="group/thumb relative w-full h-full cursor-pointer overflow-hidden"
+                          onClick={() => setActiveVideoId(youtubeId)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              setActiveVideoId(youtubeId)
+                            }
+                          }}
+                          aria-label={`Play preview for ${title}`}
+                        >
+                          <img
+                            src={`https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`}
+                            alt={`${title} course video thumbnail`}
+                            loading="lazy"
+                            onError={(e) => {
+                              e.currentTarget.src = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
+                            }}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-[#0D0A02]/30 group-hover/thumb:bg-[#0D0A02]/15 transition-colors" />
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0D0A02]/75 text-[#E8C96D] backdrop-blur-sm transition-transform duration-300 group-hover/thumb:scale-110 group-hover/thumb:bg-[#0D0A02] shadow-lg">
+                              <Play className="h-5 w-5 fill-current ml-0.5" />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col flex-1 p-6 sm:p-7">
+                      <h3 className="text-xl font-bold tracking-[-0.02em] mb-3 text-[#0D0A02] group-hover:text-[#B5922A] transition-colors leading-snug">
                         {title}
                       </h3>
-                      <p className="text-lg text-[#0D0A02] mb-3 font-medium leading-snug">{tagline}</p>
-                      <p className="text-[#5C5952] mb-6 leading-relaxed">{body}</p>
+                      <p className="text-sm text-[#5C5952] leading-relaxed flex-1 mb-6">
+                        {description}
+                      </p>
 
-                      <ul className="space-y-3 mb-8">
-                        {points.map((point) => (
-                          <li key={point} className="flex items-start gap-3 text-sm text-[#0D0A02]">
-                            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E8C96D]/25 text-[#B5922A]">
-                              <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                            </span>
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <a
-                        href={href}
-                        className="btn-eccentric inline-flex items-center gap-2 rounded-full bg-[#E8C96D] hover:bg-[#DFBA51] px-6 py-3 text-sm font-bold text-[#0D0A02]"
-                      >
-                        Get Started
-                        <ArrowRight className="h-4 w-4" />
-                      </a>
+                      <div className="mt-auto pt-4 border-t border-[#E8E8E4] flex items-center justify-end">
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B5922A] hover:text-[#0D0A02] transition-colors"
+                        >
+                          Enrol Now
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </Reveal>
               )
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Online Courses */}
-      <section id="courses" className="bg-[#FAF8F1] px-6 sm:px-10 lg:px-20 py-24 md:py-32">
-        <div className="mx-auto max-w-[1200px]">
-          <Reveal className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#B5922A]">
-              <GraduationCap className="h-4 w-4" />
-              Online Courses
-            </span>
-            <h2 className="mt-4 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
-              Learn at Your <span className="text-[#E8C96D]">Own Pace</span>
-            </h2>
-            <p className="mt-4 text-[#5C5952]">
-              Self-paced AI courses built for professionals — enrol today on the Verticul platform and start your AI journey.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {COURSES.map(({ icon: Icon, tag, title, description, href }, i) => (
-              <Reveal key={title} delay={i * 90}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex h-full flex-col rounded-3xl border border-[#E8E8E4] bg-[#FEFDFB] overflow-hidden hover:border-[#E8C96D] hover:-translate-y-1.5 hover:shadow-[0_14px_36px_rgba(13,10,2,0.06)] transition-all duration-300"
-                >
-                  <div aria-hidden="true" className="h-1.5 w-full bg-[#E8C96D]" />
-
-                  <div className="flex flex-col flex-1 p-8">
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF8F1] border border-[#E8E8E4] text-[#B5922A] group-hover:bg-[#E8C96D]/20 transition-colors">
-                        <Icon className="h-6 w-6" strokeWidth={1.6} />
-                      </span>
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-[#F3F3F0] text-[#5C5952]">
-                        {tag}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-bold tracking-[-0.02em] mb-3 text-[#0D0A02] group-hover:text-[#B5922A] transition-colors leading-snug">
-                      {title}
-                    </h3>
-                    <p className="text-sm text-[#5C5952] leading-relaxed flex-1">{description}</p>
-
-                    <span className="inline-flex items-center gap-2 mt-6 text-sm font-bold text-[#0D0A02] group-hover:text-[#B5922A] transition-colors">
-                      Enrol Now
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
