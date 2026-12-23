@@ -140,12 +140,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'philip',
     name: 'Philip Ade-Akanbi',
     role: 'Group Chief Ecosystem Officer',
-    image: '/assets/team/philip.png',
+    image: '/assets/team/philip.jpeg',
   },
   {
     id: 'temilade',
     name: 'Temilade',
     role: 'Group Chief Systems & Innovation Officer',
+    image: '/assets/team/temmy.jpeg',
   },
   {
     id: 'emmanuel',
@@ -175,12 +176,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'demilade',
     name: 'Demilade Ishola',
     role: 'Software Innovation',
-    image: '/assets/team/demilade.png',
+    image: '/assets/team/demilade.jpg',
   },
   {
     id: 'divine',
     name: 'Divine',
     role: 'Software Innovation',
+    image: '/assets/team/divine.jpeg',
   },
   {
     id: 'daniel',

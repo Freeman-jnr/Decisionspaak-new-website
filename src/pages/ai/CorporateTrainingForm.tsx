@@ -65,15 +65,21 @@ const INITIAL_FORM: FormState = {
   additionalInfo: '',
 }
 
-const INPUT_CLASS =
-  'w-full rounded-xl border border-[#E8E8E4] bg-[#FAFAF8] px-4 py-3 text-sm text-[#0D0A02] placeholder:text-[#A6A69F] focus:border-[#E8C96D] focus:outline-none focus:ring-2 focus:ring-[#E8C96D]/25 transition-colors'
-
-export function CorporateTrainingForm() {
+export function CorporateTrainingForm({ isDark = false }: { isDark?: boolean }) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState(false)
+
+  const inputClass = `w-full rounded-xl border px-4 py-3 text-sm focus:border-[#E8C96D] focus:outline-none focus:ring-2 focus:ring-[#E8C96D]/25 transition-colors ${
+    isDark
+      ? 'border-[#2C2618] bg-[#0D0A02] text-[#FEFCF6] placeholder:text-[#A6A69F]'
+      : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#0D0A02] placeholder:text-[#A6A69F]'
+  }`
+
+  const labelClass = `block text-sm font-medium ${isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'}`
+  const starClass = isDark ? 'text-[#E8C96D]' : 'text-[#B5922A]'
 
   const toggleTrainingArea = (area: string) => {
     setForm((prev) => {
@@ -150,38 +156,65 @@ export function CorporateTrainingForm() {
   }
 
   return (
-    <section id="apply" className="bg-[#FAF8F1] px-6 sm:px-10 lg:px-20 py-24 md:py-32 relative overflow-hidden">
+    <section
+      id="apply"
+      className={`px-6 sm:px-10 lg:px-20 py-24 md:py-32 relative overflow-hidden transition-colors duration-300 ${
+        isDark ? 'bg-[#14110A]' : 'bg-[#FAF8F1]'
+      }`}
+    >
       <div className="mx-auto max-w-[1000px] relative">
         <Reveal className="max-w-2xl mx-auto mb-12 text-center">
-          <span className="inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#B5922A]">
+          <span
+            className={`inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${
+              isDark ? 'text-[#E8C96D]' : 'text-[#B5922A]'
+            }`}
+          >
             <Users className="h-4 w-4" /> Corporate Training
           </span>
-          <h2 className="mt-4 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
+          <h2
+            className={`mt-4 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] ${
+              isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'
+            }`}
+          >
             Speak With <span className="text-[#E8C96D]">Our Team</span>
           </h2>
-          <p className="mt-4 text-base text-[#5C5952] leading-relaxed">
+          <p className={`mt-4 text-base leading-relaxed ${isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}`}>
             Tell us about your organisation and what you would like your team to achieve. Complete the form
             below and a member of our team will contact you to discuss your training needs.
           </p>
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="rounded-3xl border border-[#E8E8E4] bg-[#FEFDFB] p-6 sm:p-10 shadow-[0_12px_40px_rgba(13,10,2,0.04)]">
+          <div
+            className={`rounded-3xl border p-6 sm:p-10 transition-colors duration-300 ${
+              isDark
+                ? 'border-[#2C2618] bg-[#1A160D] shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+                : 'border-[#E8E8E4] bg-[#FEFDFB] shadow-[0_12px_40px_rgba(13,10,2,0.04)]'
+            }`}
+          >
             {submitSuccess ? (
               <div className="text-center py-12">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#E8C96D]/20 text-[#B5922A] mb-4">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#E8C96D]/20 text-[#E8C96D] mb-4">
                   <Check className="h-8 w-8" />
                 </div>
-                <h3 className="text-2xl font-bold tracking-[-0.03em] text-[#0D0A02] mb-2">
+                <h3
+                  className={`text-2xl font-bold tracking-[-0.03em] mb-2 ${
+                    isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'
+                  }`}
+                >
                   Thank you for reaching out
                 </h3>
-                <p className="text-[#5C5952]">
+                <p className={isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}>
                   A member of our team will contact you shortly to discuss your training needs.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitSuccess(false)}
-                  className="mt-6 rounded-full border border-[#E8E8E4] bg-[#FAFAF8] px-6 py-2.5 text-sm font-semibold text-[#0D0A02] hover:border-[#E8C96D] transition-colors cursor-pointer"
+                  className={`mt-6 rounded-full border px-6 py-2.5 text-sm font-semibold hover:border-[#E8C96D] transition-colors cursor-pointer ${
+                    isDark
+                      ? 'border-[#2C2618] bg-[#0D0A02] text-[#FEFCF6]'
+                      : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#0D0A02]'
+                  }`}
                 >
                   Submit another enquiry
                 </button>
@@ -200,8 +233,8 @@ export function CorporateTrainingForm() {
 
                 <div className="grid gap-6 md:grid-cols-2">
                   <div className="space-y-2">
-                    <label htmlFor="ai-firstName" className="block text-sm font-medium text-[#0D0A02]">
-                      First Name <span className="text-[#B5922A]">*</span>
+                    <label htmlFor="ai-firstName" className={labelClass}>
+                      First Name <span className={starClass}>*</span>
                     </label>
                     <input
                       id="ai-firstName"
@@ -212,14 +245,14 @@ export function CorporateTrainingForm() {
                         setForm((p) => ({ ...p, firstName: e.target.value }))
                         setErrors((p) => ({ ...p, firstName: undefined }))
                       }}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     />
-                    {errors.firstName && <p className="text-xs text-red-600">{errors.firstName}</p>}
+                    {errors.firstName && <p className="text-xs text-red-500">{errors.firstName}</p>}
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="ai-lastName" className="block text-sm font-medium text-[#0D0A02]">
-                      Last Name <span className="text-[#B5922A]">*</span>
+                    <label htmlFor="ai-lastName" className={labelClass}>
+                      Last Name <span className={starClass}>*</span>
                     </label>
                     <input
                       id="ai-lastName"
@@ -230,16 +263,16 @@ export function CorporateTrainingForm() {
                         setForm((p) => ({ ...p, lastName: e.target.value }))
                         setErrors((p) => ({ ...p, lastName: undefined }))
                       }}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     />
-                    {errors.lastName && <p className="text-xs text-red-600">{errors.lastName}</p>}
+                    {errors.lastName && <p className="text-xs text-red-500">{errors.lastName}</p>}
                   </div>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
                   <div className="space-y-2">
-                    <label htmlFor="ai-workEmail" className="block text-sm font-medium text-[#0D0A02]">
-                      Work Email Address <span className="text-[#B5922A]">*</span>
+                    <label htmlFor="ai-workEmail" className={labelClass}>
+                      Work Email Address <span className={starClass}>*</span>
                     </label>
                     <input
                       id="ai-workEmail"
@@ -250,14 +283,14 @@ export function CorporateTrainingForm() {
                         setForm((p) => ({ ...p, workEmail: e.target.value }))
                         setErrors((p) => ({ ...p, workEmail: undefined }))
                       }}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     />
-                    {errors.workEmail && <p className="text-xs text-red-600">{errors.workEmail}</p>}
+                    {errors.workEmail && <p className="text-xs text-red-500">{errors.workEmail}</p>}
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="ai-phoneNumber" className="block text-sm font-medium text-[#0D0A02]">
-                      Phone Number <span className="text-[#B5922A]">*</span>
+                    <label htmlFor="ai-phoneNumber" className={labelClass}>
+                      Phone Number <span className={starClass}>*</span>
                     </label>
                     <input
                       id="ai-phoneNumber"
@@ -268,16 +301,16 @@ export function CorporateTrainingForm() {
                         setForm((p) => ({ ...p, phoneNumber: e.target.value }))
                         setErrors((p) => ({ ...p, phoneNumber: undefined }))
                       }}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     />
-                    {errors.phoneNumber && <p className="text-xs text-red-600">{errors.phoneNumber}</p>}
+                    {errors.phoneNumber && <p className="text-xs text-red-500">{errors.phoneNumber}</p>}
                   </div>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
                   <div className="space-y-2">
-                    <label htmlFor="ai-organization" className="block text-sm font-medium text-[#0D0A02]">
-                      Organisation / Company Name <span className="text-[#B5922A]">*</span>
+                    <label htmlFor="ai-organization" className={labelClass}>
+                      Organisation / Company Name <span className={starClass}>*</span>
                     </label>
                     <input
                       id="ai-organization"
@@ -288,14 +321,14 @@ export function CorporateTrainingForm() {
                         setForm((p) => ({ ...p, organization: e.target.value }))
                         setErrors((p) => ({ ...p, organization: undefined }))
                       }}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     />
-                    {errors.organization && <p className="text-xs text-red-600">{errors.organization}</p>}
+                    {errors.organization && <p className="text-xs text-red-500">{errors.organization}</p>}
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="ai-jobTitle" className="block text-sm font-medium text-[#0D0A02]">
-                      Job Title / Role <span className="text-[#B5922A]">*</span>
+                    <label htmlFor="ai-jobTitle" className={labelClass}>
+                      Job Title / Role <span className={starClass}>*</span>
                     </label>
                     <input
                       id="ai-jobTitle"
@@ -306,15 +339,15 @@ export function CorporateTrainingForm() {
                         setForm((p) => ({ ...p, jobTitle: e.target.value }))
                         setErrors((p) => ({ ...p, jobTitle: undefined }))
                       }}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     />
-                    {errors.jobTitle && <p className="text-xs text-red-600">{errors.jobTitle}</p>}
+                    {errors.jobTitle && <p className="text-xs text-red-500">{errors.jobTitle}</p>}
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="ai-country" className="block text-sm font-medium text-[#0D0A02]">
-                    Country <span className="text-[#B5922A]">*</span>
+                  <label htmlFor="ai-country" className={labelClass}>
+                    Country <span className={starClass}>*</span>
                   </label>
                   <input
                     id="ai-country"
@@ -325,14 +358,14 @@ export function CorporateTrainingForm() {
                       setForm((p) => ({ ...p, country: e.target.value }))
                       setErrors((p) => ({ ...p, country: undefined }))
                     }}
-                    className={INPUT_CLASS}
+                    className={inputClass}
                   />
-                  {errors.country && <p className="text-xs text-red-600">{errors.country}</p>}
+                  {errors.country && <p className="text-xs text-red-500">{errors.country}</p>}
                 </div>
 
                 <div className="space-y-3">
-                  <span className="block text-sm font-medium text-[#0D0A02]">
-                    Approximate Number of Participants <span className="text-[#B5922A]">*</span>
+                  <span className={labelClass}>
+                    Approximate Number of Participants <span className={starClass}>*</span>
                   </span>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {PARTICIPANT_RANGES.map((range) => {
@@ -342,8 +375,12 @@ export function CorporateTrainingForm() {
                           key={range}
                           className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm cursor-pointer transition-colors ${
                             active
-                              ? 'border-[#E8C96D] bg-[#FAF8F1] font-semibold text-[#0D0A02]'
-                              : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#5C5952] hover:border-[#E8C96D]/60'
+                              ? isDark
+                                ? 'border-[#E8C96D] bg-[#241E12] font-semibold text-[#FEFCF6]'
+                                : 'border-[#E8C96D] bg-[#FAF8F1] font-semibold text-[#0D0A02]'
+                              : isDark
+                                ? 'border-[#2C2618] bg-[#0D0A02] text-[#A6A69F] hover:border-[#E8C96D]/60'
+                                : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#5C5952] hover:border-[#E8C96D]/60'
                           }`}
                         >
                           <input
@@ -362,12 +399,12 @@ export function CorporateTrainingForm() {
                       )
                     })}
                   </div>
-                  {errors.participants && <p className="text-xs text-red-600">{errors.participants}</p>}
+                  {errors.participants && <p className="text-xs text-red-500">{errors.participants}</p>}
                 </div>
 
                 <div className="space-y-3">
-                  <span className="block text-sm font-medium text-[#0D0A02]">
-                    Training Area(s) of Interest <span className="text-[#B5922A]">*</span>
+                  <span className={labelClass}>
+                    Training Area(s) of Interest <span className={starClass}>*</span>
                   </span>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {TRAINING_OPTIONS.map((option) => {
@@ -377,8 +414,12 @@ export function CorporateTrainingForm() {
                           key={option}
                           className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm cursor-pointer transition-colors ${
                             checked
-                              ? 'border-[#E8C96D] bg-[#FAF8F1] font-medium text-[#0D0A02]'
-                              : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#5C5952] hover:border-[#E8C96D]/60'
+                              ? isDark
+                                ? 'border-[#E8C96D] bg-[#241E12] font-medium text-[#FEFCF6]'
+                                : 'border-[#E8C96D] bg-[#FAF8F1] font-medium text-[#0D0A02]'
+                              : isDark
+                                ? 'border-[#2C2618] bg-[#0D0A02] text-[#A6A69F] hover:border-[#E8C96D]/60'
+                                : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#5C5952] hover:border-[#E8C96D]/60'
                           }`}
                         >
                           <input
@@ -392,19 +433,19 @@ export function CorporateTrainingForm() {
                       )
                     })}
                   </div>
-                  {errors.trainingAreas && <p className="text-xs text-red-600">{errors.trainingAreas}</p>}
+                  {errors.trainingAreas && <p className="text-xs text-red-500">{errors.trainingAreas}</p>}
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
                   <div className="space-y-2">
-                    <label htmlFor="ai-format" className="block text-sm font-medium text-[#0D0A02]">
+                    <label htmlFor="ai-format" className={labelClass}>
                       Preferred Training Format
                     </label>
                     <select
                       id="ai-format"
                       value={form.trainingFormat}
                       onChange={(e) => setForm((p) => ({ ...p, trainingFormat: e.target.value }))}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     >
                       <option value="">Select a format</option>
                       {TRAINING_FORMATS.map((format) => (
@@ -416,14 +457,14 @@ export function CorporateTrainingForm() {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="ai-timeline" className="block text-sm font-medium text-[#0D0A02]">
+                    <label htmlFor="ai-timeline" className={labelClass}>
                       When Would You Like the Training to Begin?
                     </label>
                     <select
                       id="ai-timeline"
                       value={form.startTimeline}
                       onChange={(e) => setForm((p) => ({ ...p, startTimeline: e.target.value }))}
-                      className={INPUT_CLASS}
+                      className={inputClass}
                     >
                       <option value="">Select a timeline</option>
                       {START_TIMELINES.map((timeline) => (
@@ -436,8 +477,8 @@ export function CorporateTrainingForm() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="ai-goals" className="block text-sm font-medium text-[#0D0A02]">
-                    What Would You Like Your Team to Achieve? <span className="text-[#B5922A]">*</span>
+                  <label htmlFor="ai-goals" className={labelClass}>
+                    What Would You Like Your Team to Achieve? <span className={starClass}>*</span>
                   </label>
                   <textarea
                     id="ai-goals"
@@ -448,13 +489,13 @@ export function CorporateTrainingForm() {
                       setForm((p) => ({ ...p, goals: e.target.value }))
                       setErrors((p) => ({ ...p, goals: undefined }))
                     }}
-                    className={INPUT_CLASS}
+                    className={inputClass}
                   />
-                  {errors.goals && <p className="text-xs text-red-600">{errors.goals}</p>}
+                  {errors.goals && <p className="text-xs text-red-500">{errors.goals}</p>}
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="ai-additional" className="block text-sm font-medium text-[#0D0A02]">
+                  <label htmlFor="ai-additional" className={labelClass}>
                     Anything Else We Should Know?
                   </label>
                   <textarea
@@ -463,7 +504,7 @@ export function CorporateTrainingForm() {
                     placeholder="Optional additional context"
                     value={form.additionalInfo}
                     onChange={(e) => setForm((p) => ({ ...p, additionalInfo: e.target.value }))}
-                    className={INPUT_CLASS}
+                    className={inputClass}
                   />
                 </div>
 

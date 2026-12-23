@@ -2,7 +2,9 @@ import {
   ArrowRight,
   ChevronDown,
   Fingerprint,
+  Moon,
   Play,
+  Sun,
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -188,20 +190,64 @@ function HeroSection() {
 
 export function AiPage() {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null)
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('ai-theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ai-theme', isDark ? 'dark' : 'light')
+    } catch {
+      /* ignore */
+    }
+  }, [isDark])
 
   return (
-    <div className="bg-[#FAFAF8] text-[#0D0A02]">
+    <div
+      className={`transition-colors duration-300 ${
+        isDark ? 'bg-[#0D0A02] text-[#FEFCF6]' : 'bg-[#FAFAF8] text-[#0D0A02]'
+      }`}
+    >
+      {/* Floating Dark / Light Mode Switch */}
+      <button
+        type="button"
+        onClick={() => setIsDark((prev) => !prev)}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-pressed={isDark}
+        className={`fixed top-24 right-4 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-md shadow-[0_6px_20px_rgba(13,10,2,0.12)] transition-colors duration-300 cursor-pointer ${
+          isDark
+            ? 'border-[#E8C96D]/40 bg-[#1A160D]/90 text-[#E8C96D] hover:bg-[#241E12]'
+            : 'border-[#E8E8E4] bg-[#FEFDFB]/95 text-[#0D0A02] hover:border-[#E8C96D]'
+        }`}
+      >
+        {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
+      </button>
+
       <HeroSection />
-      <PartnerLogos />
+      <PartnerLogos isDark={isDark} />
 
       {/* Our Programs */}
-      <section id="training" className="bg-[#FAFAF8] px-6 sm:px-10 lg:px-20 py-20 md:py-28">
+      <section
+        id="training"
+        className={`px-6 sm:px-10 lg:px-20 py-20 md:py-28 transition-colors duration-300 ${
+          isDark ? 'bg-[#0D0A02]' : 'bg-[#FAFAF8]'
+        }`}
+      >
         <div className="mx-auto max-w-[1280px]">
           <Reveal className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
-            <h2 className="text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
+            <h2
+              className={`text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] ${
+                isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'
+              }`}
+            >
               Our Programs
             </h2>
-            <p className="mt-4 text-base md:text-lg text-[#5C5952]">
+            <p className={`mt-4 text-base md:text-lg ${isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}`}>
               Whether you're building a team or building yourself, our programs meet you where you are.
             </p>
           </Reveal>
@@ -214,9 +260,13 @@ export function AiPage() {
                   href={href}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FEFDFB] shadow-[0_4px_20px_rgba(13,10,2,0.04)] hover:border-[#E8C96D] hover:shadow-[0_14px_36px_rgba(13,10,2,0.08)] hover:-translate-y-1.5 transition-all duration-300 scroll-mt-28"
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border hover:border-[#E8C96D] hover:-translate-y-1.5 transition-all duration-300 scroll-mt-28 ${
+                    isDark
+                      ? 'border-[#2C2618] bg-[#1A160D] shadow-[0_4px_20px_rgba(0,0,0,0.35)] hover:shadow-[0_14px_36px_rgba(232,201,109,0.12)]'
+                      : 'border-[#E8E8E4] bg-[#FEFDFB] shadow-[0_4px_20px_rgba(13,10,2,0.04)] hover:shadow-[0_14px_36px_rgba(13,10,2,0.08)]'
+                  }`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3F3F0]">
+                  <div className={`relative aspect-[16/10] w-full overflow-hidden ${isDark ? 'bg-[#14110A]' : 'bg-[#F3F3F0]'}`}>
                     <img
                       src={image}
                       alt={`${title} — Spaak Trainings`}
@@ -232,24 +282,46 @@ export function AiPage() {
 
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C5952]">
+                      <span
+                        className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                          isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'
+                        }`}
+                      >
                         {label}
                       </span>
                       {tag && (
-                        <span className="inline-flex items-center rounded-full bg-[#FAF8F1] text-[#B5922A] border border-[#E8E8E4] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                        <span
+                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                            isDark
+                              ? 'bg-[#241E12] text-[#E8C96D] border-[#2C2618]'
+                              : 'bg-[#FAF8F1] text-[#B5922A] border-[#E8E8E4]'
+                          }`}
+                        >
                           {tag}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-xl font-bold tracking-[-0.02em] text-[#0D0A02] mt-3 mb-3 leading-snug group-hover:text-[#B5922A] transition-colors">
+                    <h3
+                      className={`text-xl font-bold tracking-[-0.02em] mt-3 mb-3 leading-snug transition-colors ${
+                        isDark
+                          ? 'text-[#FEFCF6] group-hover:text-[#E8C96D]'
+                          : 'text-[#0D0A02] group-hover:text-[#B5922A]'
+                      }`}
+                    >
                       {title}
                     </h3>
 
-                    <p className="text-sm text-[#5C5952] leading-relaxed mb-6">{body}</p>
+                    <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}`}>
+                      {body}
+                    </p>
 
                     <div className="mt-auto pt-2">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B5922A] group-hover:gap-2.5 transition-all">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-sm font-bold group-hover:gap-2.5 transition-all ${
+                          isDark ? 'text-[#E8C96D]' : 'text-[#B5922A]'
+                        }`}
+                      >
                         Learn more
                         <ArrowRight className="h-4 w-4" />
                       </span>
@@ -263,13 +335,22 @@ export function AiPage() {
       </section>
 
       {/* Online Courses with In-Page Video Previews */}
-      <section id="courses" className="bg-[#FAF8F1] px-6 sm:px-10 lg:px-20 py-24 md:py-32">
+      <section
+        id="courses"
+        className={`px-6 sm:px-10 lg:px-20 py-24 md:py-32 transition-colors duration-300 ${
+          isDark ? 'bg-[#14110A]' : 'bg-[#FAF8F1]'
+        }`}
+      >
         <div className="mx-auto max-w-[1200px]">
           <Reveal className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
+            <h2
+              className={`text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] ${
+                isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'
+              }`}
+            >
               Learn at Your <span className="text-[#E8C96D]">Own Pace</span>
             </h2>
-            <p className="mt-4 text-[#5C5952]">
+            <p className={`mt-4 ${isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}`}>
               Self-paced AI courses built for professionals — preview lessons below and enrol today on the Verticul platform.
             </p>
           </Reveal>
@@ -280,7 +361,13 @@ export function AiPage() {
 
               return (
                 <Reveal key={title} delay={i * 90}>
-                  <div className="group relative flex h-full flex-col rounded-2xl border border-[#E8E8E4] bg-[#FEFDFB] overflow-hidden hover:border-[#E8C96D] hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(13,10,2,0.06)] transition-all duration-300">
+                  <div
+                    className={`group relative flex h-full flex-col rounded-2xl border overflow-hidden hover:border-[#E8C96D] hover:-translate-y-1 transition-all duration-300 ${
+                      isDark
+                        ? 'border-[#2C2618] bg-[#1A160D] hover:shadow-[0_14px_36px_rgba(232,201,109,0.12)]'
+                        : 'border-[#E8E8E4] bg-[#FEFDFB] hover:shadow-[0_14px_36px_rgba(13,10,2,0.06)]'
+                    }`}
+                  >
                     <div className="relative aspect-video w-full overflow-hidden bg-[#0D0A02]">
                       {isPlaying ? (
                         <div className="relative w-full h-full">
@@ -334,19 +421,33 @@ export function AiPage() {
                     </div>
 
                     <div className="flex flex-col flex-1 p-6 sm:p-7">
-                      <h3 className="text-xl font-bold tracking-[-0.02em] mb-3 text-[#0D0A02] group-hover:text-[#B5922A] transition-colors leading-snug">
+                      <h3
+                        className={`text-xl font-bold tracking-[-0.02em] mb-3 transition-colors leading-snug ${
+                          isDark
+                            ? 'text-[#FEFCF6] group-hover:text-[#E8C96D]'
+                            : 'text-[#0D0A02] group-hover:text-[#B5922A]'
+                        }`}
+                      >
                         {title}
                       </h3>
-                      <p className="text-sm text-[#5C5952] leading-relaxed flex-1 mb-6">
+                      <p className={`text-sm leading-relaxed flex-1 mb-6 ${isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}`}>
                         {description}
                       </p>
 
-                      <div className="mt-auto pt-4 border-t border-[#E8E8E4] flex items-center justify-end">
+                      <div
+                        className={`mt-auto pt-4 border-t flex items-center justify-end ${
+                          isDark ? 'border-[#2C2618]' : 'border-[#E8E8E4]'
+                        }`}
+                      >
                         <a
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B5922A] hover:text-[#0D0A02] transition-colors"
+                          className={`inline-flex items-center gap-1.5 text-sm font-bold transition-colors ${
+                            isDark
+                              ? 'text-[#E8C96D] hover:text-[#FEFCF6]'
+                              : 'text-[#B5922A] hover:text-[#0D0A02]'
+                          }`}
                         >
                           Enrol Now
                           <ArrowRight className="h-4 w-4" />
@@ -362,17 +463,33 @@ export function AiPage() {
       </section>
 
       {/* YouTube Section */}
-      <section className="bg-[#FAFAF8] px-6 sm:px-10 lg:px-20 py-24 md:py-32">
+      <section
+        className={`px-6 sm:px-10 lg:px-20 py-24 md:py-32 transition-colors duration-300 ${
+          isDark ? 'bg-[#0D0A02]' : 'bg-[#FAFAF8]'
+        }`}
+      >
         <div className="mx-auto max-w-[1000px] text-center">
           <Reveal>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B5922A] inline-flex items-center justify-center gap-2">
+            <span
+              className={`text-xs font-semibold uppercase tracking-[0.22em] inline-flex items-center justify-center gap-2 ${
+                isDark ? 'text-[#E8C96D]' : 'text-[#B5922A]'
+              }`}
+            >
               <Play className="h-4 w-4" /> Watch
             </span>
-            <h2 className="mt-4 mb-10 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
+            <h2
+              className={`mt-4 mb-10 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] ${
+                isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'
+              }`}
+            >
               See Our <span className="text-[#E8C96D]">Impact</span> in Action
             </h2>
 
-            <div className="relative w-full aspect-[9/16] md:aspect-video max-h-[720px] mx-auto rounded-3xl overflow-hidden border border-[#E8E8E4] bg-[#0D0A02] shadow-[0_14px_40px_rgba(13,10,2,0.08)]">
+            <div
+              className={`relative w-full aspect-[9/16] md:aspect-video max-h-[720px] mx-auto rounded-3xl overflow-hidden border bg-[#0D0A02] shadow-[0_14px_40px_rgba(13,10,2,0.08)] ${
+                isDark ? 'border-[#2C2618]' : 'border-[#E8E8E4]'
+              }`}
+            >
               <iframe
                 src="https://www.youtube.com/embed/YxScDmPLsz0?autoplay=1&mute=1&loop=1&playlist=YxScDmPLsz0&rel=0&modestbranding=1"
                 title="DecisionSpaak AI Training"
@@ -395,16 +512,29 @@ export function AiPage() {
       </section>
 
       {/* Corporate Training Enquiry Form */}
-      <CorporateTrainingForm />
+      <CorporateTrainingForm isDark={isDark} />
 
       {/* Featured News Coverage */}
-      <section id="news" className="bg-[#FAFAF8] px-6 sm:px-10 lg:px-20 py-24 md:py-32">
+      <section
+        id="news"
+        className={`px-6 sm:px-10 lg:px-20 py-24 md:py-32 transition-colors duration-300 ${
+          isDark ? 'bg-[#0D0A02]' : 'bg-[#FAFAF8]'
+        }`}
+      >
         <div className="mx-auto max-w-[1200px]">
           <Reveal className="mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B5922A]">
+            <span
+              className={`text-xs font-semibold uppercase tracking-[0.22em] ${
+                isDark ? 'text-[#E8C96D]' : 'text-[#B5922A]'
+              }`}
+            >
               In the News
             </span>
-            <h2 className="mt-3 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] text-[#0D0A02]">
+            <h2
+              className={`mt-3 text-[34px] sm:text-[42px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.04em] ${
+                isDark ? 'text-[#FEFCF6]' : 'text-[#0D0A02]'
+              }`}
+            >
               Featured Coverage
             </h2>
           </Reveal>
@@ -416,10 +546,18 @@ export function AiPage() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block relative rounded-3xl overflow-hidden border border-[#E8E8E4] bg-[#FEFDFB] hover:border-[#E8C96D] hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(13,10,2,0.06)] transition-all duration-300"
+                  className={`group block relative rounded-3xl overflow-hidden border hover:border-[#E8C96D] hover:-translate-y-1 transition-all duration-300 ${
+                    isDark
+                      ? 'border-[#2C2618] bg-[#1A160D] hover:shadow-[0_14px_36px_rgba(232,201,109,0.12)]'
+                      : 'border-[#E8E8E4] bg-[#FEFDFB] hover:shadow-[0_14px_36px_rgba(13,10,2,0.06)]'
+                  }`}
                 >
                   <div className="grid md:grid-cols-2">
-                    <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[320px] overflow-hidden bg-[#F3F3F0]">
+                    <div
+                      className={`relative aspect-[16/10] md:aspect-auto md:min-h-[320px] overflow-hidden ${
+                        isDark ? 'bg-[#14110A]' : 'bg-[#F3F3F0]'
+                      }`}
+                    >
                       <img
                         src={item.image}
                         alt={item.alt}
@@ -428,17 +566,41 @@ export function AiPage() {
                       />
                     </div>
                     <div className="p-8 md:p-12 flex flex-col justify-center">
-                      <div className="flex items-center gap-2 text-sm text-[#5C5952] mb-4">
-                        <span className="px-3 py-1 rounded-full bg-[#FAF8F1] border border-[#E8E8E4] text-[#B5922A] text-xs font-semibold">
+                      <div
+                        className={`flex items-center gap-2 text-sm mb-4 ${
+                          isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'
+                        }`}
+                      >
+                        <span
+                          className={`px-3 py-1 rounded-full border text-xs font-semibold ${
+                            isDark
+                              ? 'bg-[#241E12] border-[#2C2618] text-[#E8C96D]'
+                              : 'bg-[#FAF8F1] border-[#E8E8E4] text-[#B5922A]'
+                          }`}
+                        >
                           {item.outlet}
                         </span>
                         <span>{item.category}</span>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-bold tracking-[-0.03em] leading-tight mb-4 text-[#0D0A02] group-hover:text-[#B5922A] transition-colors">
+                      <h3
+                        className={`text-2xl md:text-3xl font-bold tracking-[-0.03em] leading-tight mb-4 transition-colors ${
+                          isDark
+                            ? 'text-[#FEFCF6] group-hover:text-[#E8C96D]'
+                            : 'text-[#0D0A02] group-hover:text-[#B5922A]'
+                        }`}
+                      >
                         {item.title}
                       </h3>
-                      <p className="text-[#5C5952] mb-6 leading-relaxed">{item.summary}</p>
-                      <span className="inline-flex items-center text-[#0D0A02] group-hover:text-[#B5922A] font-bold text-sm transition-colors">
+                      <p className={`mb-6 leading-relaxed ${isDark ? 'text-[#A6A69F]' : 'text-[#5C5952]'}`}>
+                        {item.summary}
+                      </p>
+                      <span
+                        className={`inline-flex items-center font-bold text-sm transition-colors ${
+                          isDark
+                            ? 'text-[#FEFCF6] group-hover:text-[#E8C96D]'
+                            : 'text-[#0D0A02] group-hover:text-[#B5922A]'
+                        }`}
+                      >
                         Read the article
                         <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                       </span>
