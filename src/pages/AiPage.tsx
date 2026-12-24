@@ -2,9 +2,7 @@ import {
   ArrowRight,
   ChevronDown,
   Fingerprint,
-  Moon,
   Play,
-  Sun,
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -143,7 +141,7 @@ function HeroSection() {
       <ShaderBackground />
 
       <div className="relative z-10 mx-auto max-w-[960px] text-center">
-        <h1 className="text-[40px] sm:text-[54px] lg:text-[64px] font-bold leading-[1.08] tracking-[-0.04em] text-[#FEFCF6] mb-10">
+        <h1 className="text-[36px] sm:text-[54px] lg:text-[64px] font-bold leading-[1.08] tracking-[-0.04em] text-[#FEFCF6] mb-10">
           Training the{' '}
           <span className="inline-flex items-center gap-2">
             <Fingerprint
@@ -168,7 +166,7 @@ function HeroSection() {
             <span>10,000,000</span>
           </div>
           <div className="text-sm text-[#FEFCF6]/75">learners trained</div>
-          <div className="w-72 md:w-96 h-2.5 rounded-full bg-[#FEFCF6]/15 overflow-hidden mt-2">
+          <div className="w-full max-w-72 md:max-w-96 h-2.5 rounded-full bg-[#FEFCF6]/15 overflow-hidden mt-2">
             <div
               className="h-full bg-[#E8C96D] rounded-full transition-[width] duration-[1600ms] ease-out"
               style={{ width: inView ? '10.56%' : '0%' }}
@@ -188,23 +186,8 @@ function HeroSection() {
   )
 }
 
-export function AiPage() {
+export function AiPage({ isDark = false }: { isDark?: boolean }) {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null)
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('ai-theme') === 'dark'
-    } catch {
-      return false
-    }
-  })
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('ai-theme', isDark ? 'dark' : 'light')
-    } catch {
-      /* ignore */
-    }
-  }, [isDark])
 
   return (
     <div
@@ -212,22 +195,6 @@ export function AiPage() {
         isDark ? 'bg-[#0D0A02] text-[#FEFCF6]' : 'bg-[#FAFAF8] text-[#0D0A02]'
       }`}
     >
-      {/* Floating Dark / Light Mode Switch */}
-      <button
-        type="button"
-        onClick={() => setIsDark((prev) => !prev)}
-        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        aria-pressed={isDark}
-        className={`fixed top-24 right-4 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-md shadow-[0_6px_20px_rgba(13,10,2,0.12)] transition-colors duration-300 cursor-pointer ${
-          isDark
-            ? 'border-[#E8C96D]/40 bg-[#1A160D]/90 text-[#E8C96D] hover:bg-[#241E12]'
-            : 'border-[#E8E8E4] bg-[#FEFDFB]/95 text-[#0D0A02] hover:border-[#E8C96D]'
-        }`}
-      >
-        {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-        <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
-      </button>
-
       <HeroSection />
       <PartnerLogos isDark={isDark} />
 

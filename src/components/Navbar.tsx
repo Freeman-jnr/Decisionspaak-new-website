@@ -1,10 +1,12 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { BrandLogo } from './BrandLogo'
 
 interface NavbarProps {
   onOpenGetInTouch: (defaultCategory?: string) => void
+  isAiDark?: boolean
+  onToggleAiDark?: () => void
 }
 
 const NAV_LINKS = [
@@ -16,17 +18,23 @@ const NAV_LINKS = [
   { label: 'Impact', to: '/impact' },
 ]
 
-export function Navbar({ onOpenGetInTouch }: NavbarProps) {
+export function Navbar({
+  onOpenGetInTouch,
+  isAiDark = false,
+  onToggleAiDark,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { pathname } = useLocation()
+  const isAiPage = pathname === '/ai'
 
   return (
-    <header className="fixed top-6 inset-x-0 z-40 px-4 sm:px-6 pointer-events-none">
+    <header className="fixed top-4 sm:top-6 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
       <div className="animate-nav-drop mx-auto max-w-[1020px] pointer-events-auto">
         <nav
           aria-label="Primary"
-          className="flex items-center justify-between gap-4 lg:gap-8 rounded-[64px] bg-[#FEFDFB]/95 backdrop-blur-md border border-[#E8E8E4] px-5 sm:px-6 py-3 shadow-[0_4px_24px_rgba(13,10,2,0.04)]"
+          className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 rounded-[64px] bg-[#FEFDFB]/95 backdrop-blur-md border border-[#E8E8E4] px-4 sm:px-6 py-2.5 sm:py-3 shadow-[0_4px_24px_rgba(13,10,2,0.04)]"
         >
-          <BrandLogo />
+          <BrandLogo className="min-w-0" />
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-5 lg:gap-7">
@@ -48,12 +56,28 @@ export function Navbar({ onOpenGetInTouch }: NavbarProps) {
             ))}
           </div>
 
-          {/* CTA + Mobile Menu */}
-          <div className="flex items-center gap-2">
+          {/* CTA + AI Theme Toggle + Mobile Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {isAiPage && onToggleAiDark && (
+              <button
+                type="button"
+                onClick={onToggleAiDark}
+                aria-label={isAiDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-pressed={isAiDark}
+                className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+                  isAiDark
+                    ? 'border-[#E8C96D]/60 bg-[#0D0A02] text-[#E8C96D] hover:bg-[#1A160D]'
+                    : 'border-[#E8E8E4] bg-[#FAFAF8] text-[#0D0A02] hover:border-[#E8C96D]'
+                }`}
+              >
+                {isAiDark ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => onOpenGetInTouch()}
-              className="btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-4 sm:px-5 py-2 text-[14px] sm:text-[15px] font-bold text-[#0D0A02] tracking-[-0.02em] cursor-pointer whitespace-nowrap"
+              className="hidden md:inline-flex btn-eccentric rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-5 py-2 text-[15px] font-bold text-[#0D0A02] tracking-[-0.02em] cursor-pointer whitespace-nowrap"
             >
               Get in touch
             </button>
@@ -65,7 +89,7 @@ export function Navbar({ onOpenGetInTouch }: NavbarProps) {
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </nav>
@@ -90,6 +114,17 @@ export function Navbar({ onOpenGetInTouch }: NavbarProps) {
                 {item.label}
               </NavLink>
             ))}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                onOpenGetInTouch()
+              }}
+              className="mt-2 w-full rounded-[32px] bg-[#E8C96D] hover:bg-[#DFBA51] px-5 py-3 text-center text-[15px] font-bold text-[#0D0A02] tracking-[-0.02em] transition-colors cursor-pointer"
+            >
+              Get in touch
+            </button>
           </div>
         )}
       </div>

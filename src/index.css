@@ -24,13 +24,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     margin: 0;
     background-color: var(--color-cream);
     color: var(--color-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 }
 

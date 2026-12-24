@@ -24,7 +24,7 @@ function GeometricClusterGraphic({ label }: { label: string }) {
 
 export function AboutPage({ onOpenGetInTouch }: AboutPageProps) {
   const carouselRef = useRef<HTMLDivElement | null>(null)
-  const [spaaklersOpen, setSpaaklersOpen] = useState(false)
+  const [spaaklersOpen, setSpaaklersOpen] = useState(true)
   const [solgentOpen, setSolgentOpen] = useState(false)
 
   const scrollTeam = (direction: 'left' | 'right') => {

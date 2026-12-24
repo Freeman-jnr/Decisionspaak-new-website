@@ -25,6 +25,21 @@ function ScrollToTop() {
 function AppShell() {
   const [modalOpen, setModalOpen] = useState(false)
   const [modalTopic, setModalTopic] = useState<string | undefined>(undefined)
+  const [isAiDark, setIsAiDark] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('ai-theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ai-theme', isAiDark ? 'dark' : 'light')
+    } catch {
+      /* ignore */
+    }
+  }, [isAiDark])
 
   const handleOpenGetInTouch = (defaultCategory?: string) => {
     setModalTopic(defaultCategory)
@@ -32,10 +47,14 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#0D0A02]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#0D0A02] overflow-x-clip">
       <ScrollProgressBar />
       <ScrollToTop />
-      <Navbar onOpenGetInTouch={handleOpenGetInTouch} />
+      <Navbar
+        onOpenGetInTouch={handleOpenGetInTouch}
+        isAiDark={isAiDark}
+        onToggleAiDark={() => setIsAiDark((prev) => !prev)}
+      />
 
       <main className="flex-1">
         <Routes>
@@ -64,7 +83,8 @@ function AppShell() {
             element={<ContactPage onOpenGetInTouch={handleOpenGetInTouch} />}
           />
           <Route path="/impact" element={<ImpactPage />} />
-          <Route path="/ai" element={<AiPage />} />
+          <Route path="/ai" element={<AiPage isDark={isAiDark} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
